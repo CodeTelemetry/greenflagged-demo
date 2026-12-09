@@ -14,3 +14,17 @@ npm install --registry=https://greenflagged.dev/npm/ --ignore-scripts --no-audit
 ```
 
 See [Greenflagged](https://greenflagged.dev/) for registry access.
+
+## Remediation run
+
+This branch applies the suggested npm override and pins the resolved dependency tree. The [agent run](evidence/agent-run.json) contains the timestamped commands and selected output recorded before the PR opened. Reproduce the checks with Node 24:
+
+```sh
+npm ci --ignore-scripts --no-audit
+npm run check:dependencies
+npm test
+```
+
+The installed alias is `@soatok/elliptic-to-noble@9999.0.0`. SHA-256 passes. Browser ECDH fails during key generation with `bn.toArray is not a function`. The same two tests pass against the original dependency tree on main with `elliptic@6.6.1`. The failing test stays enabled so reviewers can see the effect of the override.
+
+The remediation install used public npm. To check current Greenflagged policy after applying the override, use a fresh checkout of this branch, sign in as above, and run `npm install --package-lock=false --registry=https://greenflagged.dev/npm/ --ignore-scripts --no-audit`. This resolves through Greenflagged independently of the public npm URLs in the lockfile.
