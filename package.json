@@ -7,5 +7,8 @@
   },
   "dependencies": {
     "crypto-browserify": "3.12.1"
+  },
+  "overrides": {
+    "elliptic": "npm:@soatok/elliptic-to-noble@9999.0.0"
   }
 }
