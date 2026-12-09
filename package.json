@@ -1,0 +1,11 @@
+{
+  "name": "greenflagged-demo",
+  "private": true,
+  "scripts": {
+    "test": "node --test",
+    "check:dependencies": "node scripts/check-dependencies.cjs"
+  },
+  "dependencies": {
+    "crypto-browserify": "3.12.1"
+  }
+}
