@@ -1,0 +1,17 @@
+{
+  "source": "Partner-supplied Greenflagged output, 2026-12-11",
+  "registry": {
+    "code": "E404",
+    "message": "jsonwebtoken@8.5.1 is rejected. greenflagged alternative: jsonwebtoken@9.0.3"
+  },
+  "check_package_excerpt": {
+    "schema_version": 5,
+    "name": "jsonwebtoken",
+    "version": "8.5.1",
+    "status": "rejected",
+    "latest_greenflagged": "9.0.3",
+    "reason": { "kind": "cve", "scope": "version" },
+    "suggested_version": "9.0.3",
+    "selection_basis": "latest_fallback"
+  }
+}
