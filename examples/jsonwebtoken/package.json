@@ -1,0 +1,11 @@
+{
+  "name": "greenflagged-jwt-pilot",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "node --test verify.test.cjs"
+  },
+  "dependencies": {
+    "jsonwebtoken": "9.0.3"
+  }
+}

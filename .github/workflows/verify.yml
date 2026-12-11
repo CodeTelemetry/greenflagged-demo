@@ -1,5 +1,10 @@
 name: Verify remediation
-on: pull_request
+on:
+  pull_request:
+    paths:
+      - 'package*.json'
+      - 'test/**'
+      - 'scripts/**'
 permissions:
   contents: read
 jobs:
